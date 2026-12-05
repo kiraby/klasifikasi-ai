@@ -4,26 +4,6 @@ Aplikasi Streamlit untuk mengevaluasi ketahanan (robustness) empat skenario pela
 MobileNetV2 (S1 Pristine, S2 Structured, S3 Random Mix, S4 Degraded-Only) terhadap
 empat kondisi citra uji: Pristine, LR112, JPEG QF65, dan Gaussian blur σ = 3.
 
-## Struktur folder
-
-```
-deteksi-ai/
-├── app.py                 # Alur halaman: sidebar → model → unggah → pratinjau → hasil → CSV
-├── core/                  # Logika inti, tidak bergantung pada Streamlit
-│   ├── config.py          # Konstanta (224 px, threshold 0,5, ambigu 0,55) dan daftar skenario
-│   ├── preprocessing.py   # Center crop 224 dan tiga degradasi, identik dengan kode pelatihan
-│   ├── model_loader.py    # Mencari dan memuat berkas .keras (3 cara cadangan)
-│   └── inference.py       # Prediksi, label (Real / AI / Ambigu), konsensus, tabel CSV
-├── ui/                    # Tampilan saja
-│   ├── styles.py          # CSS gaya iOS
-│   └── components.py      # Header, pratinjau, kartu hasil, kartu komparasi
-├── models/                # Empat berkas .keras (disimpan dengan Git LFS)
-├── requirements.txt       # Library Python
-├── Dockerfile             # Resep server untuk Hugging Face Spaces
-├── .gitignore             # Berkas yang tidak ikut di-upload (.venv, node_modules, dll.)
-└── .gitattributes         # Menandai .keras agar disimpan lewat Git LFS
-```
-
 ## Alur kerja aplikasi
 
 1. **Muat model** (`load_all_models`). Keempat model dimuat sekali dan disimpan di cache
