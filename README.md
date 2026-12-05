@@ -7,7 +7,7 @@ empat kondisi citra uji: Pristine, LR112, JPEG QF65, dan Gaussian blur σ = 3.
 ## Alur kerja aplikasi
 
 1. **Muat model** (`load_all_models`). Keempat model dimuat sekali dan disimpan di cache
-   (`st.cache_resource`), jadi pengunjung berikutnya tidak menunggu lagi. Jika satu model
+   (`st.cache_resource`), jadi user berikutnya tidak menunggu lagi. Jika satu model
    gagal dimuat, aplikasi berhenti dengan pesan galat dan tidak memakai bobot acak.
 2. **Unggah citra**. Berkas rusak ditangani dengan pesan galat.
 3. **Prapemrosesan** (`prepare_image`). Center crop 224 × 224 tanpa resize (citra kecil
