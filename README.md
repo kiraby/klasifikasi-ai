@@ -1,13 +1,3 @@
----
-title: Deteksi Citra Real vs AI-Generated
-emoji: 🔍
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Klasifikasi Citra Real vs AI-Generated (MobileNetV2)
 
 Aplikasi Streamlit untuk mengevaluasi ketahanan (robustness) empat skenario pelatihan
@@ -34,8 +24,6 @@ deteksi-ai/
 └── .gitattributes         # Menandai .keras agar disimpan lewat Git LFS
 ```
 
-Aturannya sederhana: `core/` menghitung, `ui/` menggambar, `app.py` menyambungkan keduanya.
-
 ## Alur kerja aplikasi
 
 1. **Muat model** (`load_all_models`). Keempat model dimuat sekali dan disimpan di cache
@@ -51,16 +39,3 @@ Aturannya sederhana: `core/` menghitung, `ui/` menggambar, `app.py` menyambungka
    dan "Real Image" jika p < 0,5.
 6. **Konsensus**: label terbanyak dari empat model; jika seri (mis. 2 lawan 2) ditampilkan
    "Tidak ada mayoritas".
-
-## Menjalankan di komputer sendiri
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows  (macOS/Linux: source .venv/bin/activate)
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-## Deploy ke Hugging Face Spaces
-
-Lihat panduan langkah demi langkah di `DEPLOY.md`.
