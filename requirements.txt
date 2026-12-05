@@ -1,0 +1,8 @@
+# PENTING: samakan versi tensorflow-cpu dengan versi TensorFlow yang dipakai saat
+# menyimpan model (cek dengan: pip show tensorflow). Versi yang berbeda bisa membuat
+# berkas .keras gagal dimuat.
+tensorflow-cpu==2.21.0
+streamlit>=1.36
+numpy
+pandas
+pillow

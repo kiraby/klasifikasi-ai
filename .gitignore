@@ -1,0 +1,16 @@
+# Lingkungan Python (dibuat ulang dari requirements.txt, jangan di-upload)
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Sisa template frontend (tidak dipakai aplikasi Streamlit)
+node_modules/
+dist/
+
+# Rahasia dan berkas sistem
+.env
+.DS_Store
+Thumbs.db
+.vscode/
